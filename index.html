@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>BDRS Authenticator - Con Animación</title>
+    <style>
+        /* Animación para el fondo de gradiente */
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            /* Gradiente animado estilo 'gaming' */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+
+        .top-nav {
+            margin-bottom: 20px;
+        }
+
+        .top-nav button {
+            background-color: transparent;
+            border: none;
+            color: #ADB5BD;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: transform 0.2s ease; /* Efecto de encogimiento */
+            cursor: pointer;
+        }
+
+        /* Botón se encoge al hover */
+        .top-nav button:hover {
+            transform: scale(0.9);
+        }
+
+        .btn-disabled {
+            cursor: not-allowed !important;
+            opacity: 0.5;
+        }
+
+        .top-nav .active {
+            color: white;
+            border-bottom: 3px solid white;
+        }
+
+        .login-container {
+            background-color: rgba(57, 59, 61, 0.9); /* Fondo semi-transparente */
+            padding: 40px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            transition: transform 0.2s ease; /* Contenedor se encoge al hover */
+        }
+
+        /* Contenedor se encoge al hover */
+        .login-container:hover {
+            transform: scale(0.98);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border: 1px solid #111;
+            background-color: #232527;
+            color: white;
+        }
+
+        .btn-action {
+            width: 98%;
+            padding: 12px;
+            background-color: #FFFFFF;
+            border: none;
+            color: #232527;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 20px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* Botón principal se encoge al hover */
+        .btn-action:hover {
+            transform: scale(0.9);
+            background-color: #D6D6D6;
+        }
+
+        /* Mensaje de éxito */
+        #success-msg {
+            color: #00E676;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <button class="btn-disabled">Sign In</button>
+        <button class="active">Sign Up</button>
+    </div>
+
+    <div class="login-container">
+        <h2>BDRS Authenticator</h2>
+        
+        <input type="text" id="user" placeholder="Username" required>
+        <input type="email" id="mail" placeholder="Gmail strictly required" required>
+        <input type="password" id="pass" placeholder="Password" required>
+
+        <button class="btn-action" onclick="START_AUTH('https://josusdev.github.io/Webhook-Manager/')">
+            Continue
+        </button>
+
+        <div id="success-msg">Success!</div>
+    </div>
+
+    <script>
+        function START_AUTH(url) {
+            const user = document.getElementById('user').value;
+            const email = document.getElementById('mail').value;
+
+            // Expresión regular para validar estrictamente un Gmail válido
+            // Verifica: [texto válido] @ gmail . [extensión de 2 o más letras]
+            const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+            if (user === "" || email === "") {
+                alert("Please fill in all required fields.");
+                return;
+            }
+
+            // Validación estricta de Gmail
+            if (!gmailRegex.test(email)) {
+                alert("Invalid email format. A strict Gmail address is required (e.g., yourname@gmail.com).");
+                return;
+            }
+
+            // Si pasa la validación, mostramos el mensaje y redireccionamos
+            const msg = document.getElementById('success-msg');
+            msg.style.display = 'block';
+
+            setTimeout(function() {
+                window.location.href = url;
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
